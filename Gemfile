@@ -22,5 +22,5 @@ end
 group :test do
   gem 'rack-test', '~> 2.0'
   gem 'rspec', '~> 3.9'
-  gem 'webmock', '~> 4.0'
+  gem 'webmock', '~> 5.0'
 end
