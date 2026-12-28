@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '4.0.10'
+ruby '4.1.0'
 
 # HTTP Server
 gem 'sinatra', '~> 4.0'
