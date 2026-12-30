@@ -40,7 +40,9 @@ status="$(get --output "$feed" --write-out '%{http_code} %{content_type}' -G "ht
   --data-urlencode "url=$PAGE_URL" --data-urlencode 'index_selector=ul' --data-urlencode 'article_selector=li' \
   --data-urlencode 'link_selector=a' --data-urlencode 'date_selector=.date')"
 [ "$status" = '200 application/atom+xml' ] || fail "GET /rss returned '$status'"
-bundle exec ruby -rrss -e '
+# Not -rrss, which loads Ruby's own rexml before Bundler picks the locked one.
+bundle exec ruby -e '
+  require "rss"
   entries = RSS::Parser.parse(File.read(ARGV[0]), true).entries
   abort "expected 5 entries, got #{entries.size}" unless entries.size == 5
 ' "$feed" || fail 'the feed does not contain the expected entries'
